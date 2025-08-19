@@ -1,0 +1,248 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0f1117;
+  --card: #1a1d29;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --primary: #6941d6;
+  --primary-dark: #6e68df;
+  --radius: 12px;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app {
+  max-width: 900px;
+  width: 100%;
+  padding: 1rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+header h1 {
+  font-size: 2rem;
+  color: var(--primary);
+}
+
+main {
+  display: grid;
+  gap: 2rem;
+}
+
+section {
+  background: var(--card);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  color: var(--primary-dark);
+}
+
+footer {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #2d3142;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  background: #111318;
+  color: var(--text);
+  transition: border 0.2s, box-shadow 0.2s;
+  margin-bottom: 10px;
+}
+
+input::placeholder {
+  color: var(--muted);
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(105, 65, 214, 0.3);
+}
+
+/* Select */
+select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #2d3142;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  background: #111318;
+  color: var(--text);
+  cursor: pointer;
+  transition: border 0.2s, box-shadow 0.2s;
+  appearance: none;
+  margin-bottom: 10px;
+}
+
+select {
+  background-image: url("data:image/svg+xml;utf8,<svg fill='white' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 1rem;
+  padding-right: 2.5rem;
+}
+
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(105, 65, 214, 0.3);
+}
+
+select option {
+  background: var(--card);
+  color: var(--text);
+}
+
+option {
+  cursor: pointer;
+}
+
+/* Lista */
+ul {
+  list-style: none;
+  margin-top: 1rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+li {
+  background: #111318;
+  padding: 1rem 2rem;
+  border-radius: var(--radius);
+  border: 1px solid #2d3142;
+  color: var(--text);
+  font-size: 1rem;
+  display: flex;
+  justify-content: space-between; /* texto de um lado, botões do outro */
+  align-items: center;
+  transition: background 0.2s, transform 0.1s;
+}
+
+li:hover {
+  background: #181b24;
+  transform: translateY(-1px);
+}
+
+/* Botão principal (form) */
+button {
+  display: block;
+  margin: 1rem auto 0 auto;
+  padding: 0.8rem 1.5rem;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Agrupamento dos botões dentro da lista */
+li div {
+  display: flex;
+  gap: 0.5rem; /* espaçamento entre botões */
+}
+
+/* Botões dentro da lista */
+li button {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 1rem;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+/* Confirmar */
+li button.aprove {
+  background: #22c55e;
+}
+
+li button.aprove:hover {
+  background: #16a34a;
+}
+
+li button.aprove:active {
+  transform: scale(0.95);
+}
+
+/* Cancelar */
+li button.deny {
+  background: #dc2626;
+}
+
+li button.deny:hover {
+  background: #b91c1c;
+}
+
+li button.deny:active {
+  transform: scale(0.95);
+}
+
+/* Status cores */
+li.pending {
+  background: #1e293b; /* azul escuro */
+  border-left: 4px solid #facc15; /* amarelo */
+}
+
+li.confirmed {
+  background: #064e3b62; /* verde escuro */
+  border-left: 4px solid #22c55e; /* verde */
+}
+
+li.cancelled {
+  background: #450a0a5e; /* vermelho escuro */
+  border-left: 4px solid #dc2626; /* vermelho */
+}
+
+.list-section {
+  width: 800px;
+}
