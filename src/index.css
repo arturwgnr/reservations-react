@@ -185,6 +185,13 @@ li div {
   gap: 0.5rem; /* espaçamento entre botões */
 }
 
+.section-form {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  width: 750px;
+}
+
 /* Botões dentro da lista */
 li button {
   width: 36px;
